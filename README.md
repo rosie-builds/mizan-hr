@@ -2,7 +2,7 @@
 
 نظام موارد بشرية ورواتب كامل، تطبيق ويندوز (Electron + React + SQLite)، عربي/إنجليزي مع RTL كامل، وهوية بصرية خاصة: ورقي أخضر غامق وذهبي، خط العناوين El Messiri.
 
-![لوحة التحكم](docs/screenshots/01-dashboard-ar.png)
+![لوحة التحكم](screenshots/01-dashboard-ar.png)
 
 ## اللي بيشتغل فعليًا
 
@@ -71,13 +71,13 @@ npm run dist       # nsis + portable في مجلد release/
 
 ## الشكل
 
-![الموظفين](docs/screenshots/02-employees.png)
-![الحضور](docs/screenshots/07-attendance-grid.png)
+![الموظفين](screenshots/02-employees.png)
+![الحضور](screenshots/07-attendance-grid.png)
 ![الرواتب](docs/screenshots/13-payroll-run.png)
 ![القسيمة](docs/screenshots/14-payslip.png)
-![التقارير](docs/screenshots/16-reports.png)
+![التقارير](screenshots/16-reports.png)
 ![الإعدادات](docs/screenshots/19-settings.png)
-![إنجليزي](docs/screenshots/20-dashboard-en.png)
+![إنجليزي](screenshots/20-dashboard-en.png)
 
 ## الملفات
 
@@ -88,3 +88,32 @@ samples/      ملف Excel نموذجي لاستيراد الحضور
 scripts/      verify.mjs — جولة آلية بتضغط على الشاشات وتصورها
 docs/         صور الشاشات
 ```
+
+
+## لقطات من الواجهة
+
+الصور التالية من بيانات تجريبية.
+
+![لوحة التحكم](screenshots/01-dashboard-ar.png)
+*ملخص الحضور والموظفين والرواتب.*
+
+![قائمة الموظفين](screenshots/02-employees.png)
+*إدارة بيانات الموظفين والأقسام.*
+
+![الحضور اليومي](screenshots/06-attendance-daily.png)
+*سجل الحضور والانصراف اليومي.*
+
+![شبكة الحضور الشهرية](screenshots/07-attendance-grid.png)
+*متابعة الحضور على تقويم الشهر.*
+
+![طلبات الإجازة](screenshots/09-leave.png)
+*مراجعة طلبات الإجازة وحالاتها.*
+
+![حالة الرواتب قبل التشغيل](screenshots/12-payroll-empty.png)
+*صفحة مسيّر الرواتب قبل إنشاء المسودة.*
+
+![التقارير](screenshots/16-reports.png)
+*عرض تقارير الموارد البشرية والرواتب.*
+
+![لوحة التحكم باللغة الإنجليزية](screenshots/20-dashboard-en.png)
+*نسخة لوحة التحكم باللغة الإنجليزية.*

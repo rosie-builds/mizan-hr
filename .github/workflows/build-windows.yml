@@ -1,0 +1,64 @@
+name: build-windows
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build renderer
+        run: npm run build
+
+      # electron-builder rebuilds better-sqlite3 against Electron's ABI here.
+      # npmRebuild is left at its default true and asarUnpack keeps the .node
+      # file outside the archive, which is what the app needs at runtime.
+      - name: Package Setup + Portable
+        run: npx electron-builder --win nsis portable --x64 --publish never
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      # Proof the native module really matches Electron's ABI: load it in
+      # Electron's own Node runtime and run a query.
+      - name: Verify better-sqlite3 loads under Electron's ABI
+        shell: bash
+        run: |
+          set -e
+          cat > abi-check.cjs <<'JS'
+          const Database = require('better-sqlite3');
+          const db = new Database(':memory:');
+          const row = db.prepare('select 42 as n').get();
+          if (row.n !== 42) { throw new Error('query returned ' + row.n); }
+          console.log('better-sqlite3 OK under Electron, version', require('better-sqlite3/package.json').version);
+          JS
+          ELECTRON_RUN_AS_NODE=1 npx electron abi-check.cjs
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mizan-hr-windows
+          path: |
+            release/*.exe
+          if-no-files-found: error
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*.exe
+          draft: false

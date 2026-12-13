@@ -1,0 +1,29 @@
+appId: com.mizan.hr
+productName: Mizan HR
+copyright: Mizan HR
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+  - "!**/*.map"
+asarUnpack:
+  - node_modules/better-sqlite3/**/*
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  icon: build/icon.ico
+nsis:
+  artifactName: Mizan-HR-Setup-${version}-x64.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: Mizan HR
+portable:
+  artifactName: Mizan-HR-Portable-${version}-x64.${ext}
